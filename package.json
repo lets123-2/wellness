@@ -1,0 +1,14 @@
+{
+  "name": "haven-wellness",
+  "version": "1.0.0",
+  "description": "Emotional wellness platform: patients pick a concern, request a session with a matched doctor, and connect in a live WebRTC call when the doctor accepts.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

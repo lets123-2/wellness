@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haven — Find support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/"><span class="mark"></span>Haven</a>
+  <a class="switch" href="/doctor.html">I'm a doctor →</a>
+</div></header>
+
+<main class="wrap">
+  <!-- STEP 1: concern -->
+  <section id="step-concern">
+    <div class="intro">
+      <p class="kicker">Start here</p>
+      <h1>Find the right support for what you're going through</h1>
+      <p>Choose what you're experiencing and connect with an expert who can help.</p>
+    </div>
+    <div class="field">
+      <label for="pname">Your name</label>
+      <input id="pname" type="text" placeholder="e.g. Alex" autocomplete="given-name">
+    </div>
+    <div class="grid" id="concern-grid"></div>
+  </section>
+
+  <!-- STEP 2: doctors -->
+  <section id="step-doctors" style="display:none">
+    <button class="back" id="back-to-concerns">← Choose a different concern</button>
+    <div class="intro" style="padding-top:6px">
+      <h1 id="doc-heading">Experts who can help</h1>
+      <p class="hint" id="doc-hint">Online experts can take your request right now.</p>
+    </div>
+    <div class="doc-grid" id="doc-grid"></div>
+  </section>
+
+  <!-- STEP 3: waiting -->
+  <section id="step-waiting" style="display:none">
+    <div class="empty" style="margin-top:40px">
+      <div style="font-size:2rem">⏳</div>
+      <h3 style="margin:.6rem 0 .3rem" id="wait-title">Waiting for the doctor to respond…</h3>
+      <p id="wait-sub">We've sent your request. You'll connect automatically when they accept.</p>
+      <button class="btn btn-ghost btn-sm" id="cancel-wait" style="margin-top:16px">Cancel request</button>
+    </div>
+  </section>
+</main>
+
+<!-- CALL OVERLAY -->
+<div class="call" id="call">
+  <div class="stage">
+    <video class="remote" id="remoteVideo" autoplay playsinline></video>
+    <video class="local" id="localVideo" autoplay playsinline muted></video>
+    <span class="badge" id="callBadge">Connecting…</span>
+    <span class="connecting" id="connecting">Setting up your secure session…</span>
+  </div>
+  <div class="controls">
+    <button class="ctrl" id="muteBtn" title="Mute">🎙️</button>
+    <button class="ctrl" id="videoBtn" title="Camera">📷</button>
+    <button class="ctrl hang" id="hangBtn" title="End call">📞</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="rtc.js"></script>
+<script src="patient.js"></script>
+</body>
+</html>

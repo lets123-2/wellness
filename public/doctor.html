@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haven — Doctor dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="/doctor.html"><span class="mark"></span>Haven <span class="role">· Doctor</span></a>
+  <a class="switch" href="/">← Patient view</a>
+</div></header>
+
+<main class="wrap">
+  <!-- Sign-in -->
+  <section id="signin">
+    <div class="intro">
+      <p class="kicker">Doctor dashboard</p>
+      <h1>Go online to receive patient requests</h1>
+      <p>Select your profile and go online. Incoming session requests appear here in real time.</p>
+    </div>
+    <div class="field">
+      <label for="docSelect">You are</label>
+      <select id="docSelect" style="font-family:inherit;font-size:.95rem;padding:.7rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-width:240px"></select>
+      <button class="btn btn-primary" id="goOnline">Go online</button>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" style="display:none">
+    <div class="intro" style="padding-bottom:10px">
+      <h1 id="welcome">Welcome</h1>
+      <p class="hint"><span class="status on"><span class="dot"></span>You're online</span> — waiting for patient requests.</p>
+    </div>
+    <div id="req-list"></div>
+  </section>
+</main>
+
+<!-- CALL OVERLAY -->
+<div class="call" id="call">
+  <div class="stage">
+    <video class="remote" id="remoteVideo" autoplay playsinline></video>
+    <video class="local" id="localVideo" autoplay playsinline muted></video>
+    <span class="badge" id="callBadge">Session</span>
+    <span class="connecting" id="connecting">Connecting to your patient…</span>
+  </div>
+  <div class="controls">
+    <button class="ctrl" id="muteBtn">🎙️</button>
+    <button class="ctrl" id="videoBtn">📷</button>
+    <button class="ctrl hang" id="hangBtn">📞</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="rtc.js"></script>
+<script src="doctor.js"></script>
+</body>
+</html>
